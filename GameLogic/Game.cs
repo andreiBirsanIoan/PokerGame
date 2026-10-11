@@ -6,18 +6,7 @@ using System.Threading.Tasks;
 
 namespace POKER
 {
-    enum GameState
-    {
-        NewGame,
-        PrepareBlinds,
-        Betting1,
-        DealFirstThree,
-        Betting,
-        DealCardFour,
-        Betting2,
-        DealCardFive,
-        Showdown
-    }
+    
     internal class Game
     {
         public GameState gameState {  get; set; }

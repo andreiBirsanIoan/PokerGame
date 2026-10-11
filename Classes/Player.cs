@@ -8,14 +8,7 @@ using System.Threading.Tasks;
 
 namespace POKER
 {
-    enum PlayerRole
-    {
-
-        Player,
-        SmallBlind,
-        BigBlind,
-        Dealer
-    }
+    
     internal class Player
     {
         
