@@ -13,29 +13,43 @@ namespace POKER
         public List<Player> decideOnWinner(List<Player> player)
         {
             List<Player> Winners=new List<Player>();
-            List<Hand>playerHands=new List<Hand>();
-            foreach(Player players in player)
+            foreach(Player p in player)
             {
-                playerHands.Add(players.getPlayerHand());
-            }
-            int maxHand = 0;
-            foreach (Hand hand in playerHands)
-            {
-                if (hand != null)
+                Hand best5CardHand = getBestHand(p.getPlayerHand());
+                p.getPlayerHand().Rank = best5CardHand.Rank;
+                p.setPlayerHand(best5CardHand);
+                string textCarti = "";
+                foreach (Card c in best5CardHand.getHand())
                 {
-                    if((int)hand.getHandRank() > maxHand)
-                    {
-                        maxHand=(int)hand.getHandRank();
-                    }
+                    textCarti += c.ToString() + ", ";
+                }
+                Console.WriteLine(textCarti);
+                Console.WriteLine($"{p.Name} are rangul: {p.getPlayerHand().Rank}");
+            }
+            int maxHand = -1;
+            foreach (Player p in player)
+            {
+                int currentRank = (int)p.getPlayerHand().Rank;
+                if (currentRank > maxHand)
+                {
+                    maxHand = currentRank;
                 }
             }
-            foreach (Player players in player)
+            foreach (Player p in player)
             {
-                if ((int)players.getPlayerHand().getHandRank()== maxHand)
+                if ((int)p.getPlayerHand().Rank == maxHand)
                 {
-                    Winners.Add(players);
+                    Winners.Add(p);
                 }
             }
+
+            // Afișăm câștigătorii în consolă
+            Console.WriteLine("\n=== CASTIGATORI ===");
+            foreach (Player w in Winners)
+            {
+                Console.WriteLine($"Castigator: {w.Name} cu {w.getPlayerHand().Rank}!");
+            }
+
             return Winners;
         }
         public Hand getBestHand(Hand hand)

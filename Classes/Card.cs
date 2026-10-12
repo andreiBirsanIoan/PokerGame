@@ -19,6 +19,10 @@ namespace POKER
             this.cardSuit = s;
             this.cardValue = v;
         }
+        public override string ToString()
+        {
+            return $"{cardValue} of {cardSuit}";
+        }
 
     }
 }

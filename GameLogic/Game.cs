@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace POKER
 {
@@ -13,7 +14,7 @@ namespace POKER
         public int bet { get; set; }
         public int roundPot {  get; set; }
         private Deck deck;
-        public List<Player> players { get; set; }
+        public List<Player> players { get; set; }=new List<Player>();
         private List<Card> board;
         private HandEvaluator Hand=new HandEvaluator();
         public void playGame()
@@ -34,7 +35,11 @@ namespace POKER
             RevealCards(1);
             BettingRound(bet);
             CreateFinalHand();
+          
+
+            Console.WriteLine("\n--- REZULTAT FINAL ---");
             Hand.decideOnWinner(players);
+            //RevealWinners();
 
         }
         private void CreateFinalHand()
@@ -110,5 +115,13 @@ namespace POKER
             }
             board= new List<Card>();
         }
+        //private void RevealWinners()
+        //{
+        //    List<Player>Winners=Hand.decideOnWinner(players);
+        //    foreach(Player p in Winners)
+        //    {
+        //        Console.WriteLine(p.Name);
+        //    }
+        //}
     }
 }

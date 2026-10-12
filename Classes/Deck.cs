@@ -12,6 +12,7 @@ namespace POKER
         List<Card> cards;
         int cardsNumber;
         bool isDrawn = false;
+        Random rnd = new Random();
         public Deck()
         {
             cardsNumber = 52;
@@ -24,6 +25,7 @@ namespace POKER
                     cards.Add(new Card(cardSuit, (Value)cardValue));
                 }
             }
+            shuffleDeck();
         }
         public Card drawCard()
         {
@@ -40,7 +42,7 @@ namespace POKER
         }
         public void shuffleDeck()
         {
-            Random rnd = new Random();
+            
             for (int i = cards.Count-1; i >=1; i--)
             {
                 Card cr = cards[i];

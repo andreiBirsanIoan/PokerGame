@@ -44,13 +44,11 @@ namespace POKER
         {
             this.playerHand = hand;
         }
-        
+
         public void clearPlayerHand()
         {
-            foreach(Card c in playerHand.getHand())
-            {
-               playerHand.getHand().Remove(c);
-            }
+            playerHand.getHand().Clear();
+            isFolded = false; // Resetez și Fold la o mână nouă
         }
     }
 }

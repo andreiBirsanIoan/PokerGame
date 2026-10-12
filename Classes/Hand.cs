@@ -9,12 +9,8 @@ namespace POKER
     
     internal class Hand
     {
-        List<Card> playerHand;
+        List<Card> playerHand=new List<Card>();
         public HandRank Rank {  get; set; }
-        public Hand()
-        {
-            playerHand = new List<Card>();
-        }
         public void addCard(Card cardDrawn)
         {
             playerHand.Add(cardDrawn);
