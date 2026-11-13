@@ -84,16 +84,17 @@ namespace POKER
             Game game = new Game();
 
             // 2. Adăugăm jucători folosind constructorul tău
-            game.players.Add(new Player("Alex", 500));
-            game.players.Add(new Player("Bogdan", 500));
-            game.players.Add(new Player("Cristi", 500));
+            //game.players.Add(new Player("Alex", 500));
+            //game.players.Add(new Player("Bogdan", 500));
+            //game.players.Add(new Player("Cristi", 500));
 
-            // 3. Rulăm o mână cap-coadă
+            //// 3. Rulăm o mână cap-coadă
+            //game.playGame();
+
+
+            //Console.WriteLine("\n=== MASA S-A ÎNCHEIAT CU SUCCES ===");
+            //Console.ReadLine();
             game.playGame();
-            
-
-            Console.WriteLine("\n=== MASA S-A ÎNCHEIAT CU SUCCES ===");
-            Console.ReadLine();
         }
 
         }

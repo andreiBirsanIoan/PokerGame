@@ -20,26 +20,28 @@ namespace POKER
         public void playGame()
         {
             //resetare pachet si maini
-            CreateNewHand();
-            //creare blinds
-            SelectBlinds();
-            //cartile pentru fiecare jucator
-            DealCards();
-            //Prima runda de betting
-            BettingRound(bet);
-            //Arata primele 3 carti de pe masa + runda bet
-            RevealCards(3);
-            BettingRound(bet);
-            RevealCards(1);
-            BettingRound(bet);
-            RevealCards(1);
-            BettingRound(bet);
-            CreateFinalHand();
-          
+            //CreateNewHand();
+            ////creare blinds
+            //SelectBlinds();
+            ////cartile pentru fiecare jucator
+            //DealCards();
+            ////Prima runda de betting
+            //BettingRound(bet);
+            ////Arata primele 3 carti de pe masa + runda bet
+            //RevealCards(3);
+            //BettingRound(bet);
+            //RevealCards(1);
+            //BettingRound(bet);
+            //RevealCards(1);
+            //BettingRound(bet);
+            //CreateFinalHand();
 
-            Console.WriteLine("\n--- REZULTAT FINAL ---");
-            Hand.decideOnWinner(players);
+
+            //Console.WriteLine("\n--- REZULTAT FINAL ---");
+            //Hand.DecideOnWinner(players);
+
             //RevealWinners();
+            Hand.TestTieBreakers();
 
         }
         private void CreateFinalHand()
@@ -102,7 +104,7 @@ namespace POKER
         {
             while (number!=0)
             {
-                board.Add(deck.drawCard());
+                board.Add(deck.DrawCard());
                 number--;
             }
         }
@@ -115,13 +117,5 @@ namespace POKER
             }
             board= new List<Card>();
         }
-        //private void RevealWinners()
-        //{
-        //    List<Player>Winners=Hand.decideOnWinner(players);
-        //    foreach(Player p in Winners)
-        //    {
-        //        Console.WriteLine(p.Name);
-        //    }
-        //}
     }
 }

@@ -25,14 +25,14 @@ namespace POKER
         }
         public void fillHand(Deck deck)
         {
-            while (playerHand.getHand().Count < 2)
+            while (playerHand.GetHand().Count < 2)
             {
-                playerHand.addCard(deck.drawCard()); 
+                playerHand.AddCard(deck.DrawCard()); 
             }
         }
         public void AddCard(Card c)
         {
-            playerHand.addCard(c);
+            playerHand.AddCard(c);
             
         }
         public Hand getPlayerHand()
@@ -47,7 +47,7 @@ namespace POKER
 
         public void clearPlayerHand()
         {
-            playerHand.getHand().Clear();
+            playerHand.GetHand().Clear();
             isFolded = false; // Resetez și Fold la o mână nouă
         }
     }

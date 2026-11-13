@@ -25,9 +25,9 @@ namespace POKER
                     cards.Add(new Card(cardSuit, (Value)cardValue));
                 }
             }
-            shuffleDeck();
+            ShuffleDeck();
         }
-        public Card drawCard()
+        public Card DrawCard()
         {
             if (cards.Count>0)
             {
@@ -40,7 +40,7 @@ namespace POKER
                 throw new Exception("DECK EMPTY");
             }
         }
-        public void shuffleDeck()
+        public void ShuffleDeck()
         {
             
             for (int i = cards.Count-1; i >=1; i--)

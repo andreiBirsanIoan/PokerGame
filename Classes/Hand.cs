@@ -11,15 +11,15 @@ namespace POKER
     {
         List<Card> playerHand=new List<Card>();
         public HandRank Rank {  get; set; }
-        public void addCard(Card cardDrawn)
+        public void AddCard(Card cardDrawn)
         {
             playerHand.Add(cardDrawn);
         }
-        public List<Card> getHand()
+        public List<Card> GetHand()
         {
             return playerHand;
         }
-        public HandRank getHandRank()
+        public HandRank GetHandRank()
         {
             return Rank;
         }
