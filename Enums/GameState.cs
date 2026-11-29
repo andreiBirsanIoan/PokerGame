@@ -9,15 +9,13 @@ namespace POKER
 
         public enum GameState
         {
-            NewGame,
-            PrepareBlinds,
-            Betting1,
-            DealFirstThree,
-            Betting,
-            DealCardFour,
-            Betting2,
-            DealCardFive,
-            Showdown
+            Blinds,
+            PreFlop,
+            Flop,
+            Turn,
+            River,
+            Showdown,
+            Payout
         }
     
     

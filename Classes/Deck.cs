@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace POKER
 {
-    internal class Deck
+    public class Deck
     {
         List<Card> cards;
         int cardsNumber;

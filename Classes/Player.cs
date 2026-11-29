@@ -1,4 +1,5 @@
-﻿using System;
+﻿using POKER.Enums;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
@@ -9,19 +10,25 @@ using System.Threading.Tasks;
 namespace POKER
 {
     
-    internal class Player
+    public class Player
     {
-        
+        bool isFolded;
         Hand playerHand;
+        public PlayerActionType actionType { get; set; }
         public PlayerRole role { get; set; }
         public int Money { get; set; }
+        public int bet {  get; set; }
         public String Name { get; set; }
-        public bool isFolded {  get; set; }
+        public PlayerState state {  get; set; }
+        public int totalBet {  get; set; }
         public Player(string name,int money)
         {
             playerHand = new Hand();
             Money = money; 
             Name = name;
+            state = PlayerState.Playing;
+            actionType = PlayerActionType.None;
+            bet = 0;
         }
         public void fillHand(Deck deck)
         {

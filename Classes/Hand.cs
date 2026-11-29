@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace POKER
 {
     
-    internal class Hand
+    public class Hand
     {
         List<Card> playerHand=new List<Card>();
         public HandRank Rank {  get; set; }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace POKER
 {
-    enum Value
+    public enum Value
     {
         TWO = 0,
         THREE = 1,

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ namespace POKER
         private int[] valueFrequency; //vector de frecventa pentru fiecare valoare care apare, de la 2(valoarea 0) la as(valoarea 13)
         private int[] colorFrequency;
         
-        public List<Player> DecideOnWinner(List<Player> player)
+        public List<Player> DecideOnWinner(List<Player> player,int totalPot)
         {
             List<Player> Winners=new List<Player>();
             foreach(Player p in player)
@@ -61,13 +62,21 @@ namespace POKER
                     }
                 }
             }
-
+            sharePool(Winners, totalPot);
             // Afișăm câștigătorii în consolă
             
             Console.WriteLine("\n=== CASTIGATORI ===");
             
 
             return Winners;
+        }
+        public void sharePool(List<Player> winnerlist,int roundPot)
+        {
+            int numberOfWinners = winnerlist.Count;
+            foreach(Player p in winnerlist)
+            {
+                p.Money += roundPot / numberOfWinners;
+            }
         }
         public Hand GetBestHand(Hand hand)
         {
@@ -356,7 +365,7 @@ namespace POKER
             }
             return true;
         }
-        public List<int> GetTieBreakers(List<Card> bestHand,HandRank Rank)
+        public List<int> GetTieBreakers(List<Card> bestHand,HandRank Rank) // in cazul in care am aceeasi fomratie, verific care are prima carte mai mica decat cealalta
         {
             List<int> TieBreakers=new List<int>();
             Dictionary<int, int> cardFrequency= new Dictionary<int, int>();

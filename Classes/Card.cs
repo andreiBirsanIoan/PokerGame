@@ -10,7 +10,7 @@ namespace POKER
 
      
     
-    internal class Card
+    public class Card
     {
         public Suit cardSuit { get; set; }
         public Value cardValue { get; set; }

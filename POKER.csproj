@@ -49,7 +49,9 @@
     <Compile Include="Classes\Card.cs" />
     <Compile Include="Enums\GameState.cs" />
     <Compile Include="Enums\HandRank.cs" />
+    <Compile Include="Enums\PlayerActionType.cs" />
     <Compile Include="Enums\PlayerRole.cs" />
+    <Compile Include="Enums\PlayerState.cs" />
     <Compile Include="Enums\Value.cs" />
     <Compile Include="Enums\Suit.cs" />
     <Compile Include="Form2.cs">
@@ -58,6 +60,7 @@
     <Compile Include="Form2.Designer.cs">
       <DependentUpon>Form2.cs</DependentUpon>
     </Compile>
+    <Compile Include="GameLogic\BettingManager.cs" />
     <Compile Include="GameLogic\Game.cs" />
     <Compile Include="Classes\Hand.cs" />
     <Compile Include="Classes\Deck.cs" />
